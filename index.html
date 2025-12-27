@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zerodha 9.0 – Official Access</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 420px;
+        }
+
+        .app-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 20px;
+            padding: 22px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            margin-bottom: 10px;
+            margin-top: 10px;
+        }
+
+        /* .app-logo {
+            width: 70px;
+            display: block;
+            margin: 0 auto 10px;
+            border-radius: 50%;
+        } */
+        .app-logo {
+            width: 70px;
+            height: 70px;
+            display: block;
+            margin: 0 auto 12px;
+            border-radius: 50%;
+
+            /* Glass effect */
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+
+            /* Border + shadow */
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow:
+                0 8px 25px rgba(0, 0, 0, 0.5),
+                0 0 18px rgba(0, 255, 153, 0.35);
+
+            padding: 6px;
+        }
+
+        .app-logo:hover {
+            transform: scale(1.06);
+            transition: 0.3s ease;
+        }
+
+
+        .app-title {
+            font-size: 20px;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .usecase-list {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0;
+            font-size: 14px;
+            color: #ddd;
+            line-height: 1.6;
+        }
+
+        .usecase-list li {
+            margin-bottom: 10px;
+            padding-left: 22px;
+            position: relative;
+        }
+
+        .usecase-list li::before {
+            content: "✔";
+            position: absolute;
+            left: 0;
+            color: #00ff99;
+            font-weight: bold;
+        }
+
+        .trust-badges {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #ccc;
+            margin: 15px 0;
+        }
+
+        .price {
+            font-size: 18px;
+            color: #00ff99;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .btn {
+            display: block;
+            width: 93%;
+            border: none;
+            cursor: pointer;
+            padding: 14px;
+            border-radius: 12px;
+            margin: 12px 0;
+            font-size: 16px;
+            font-weight: 700;
+            text-align: center;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .pay-btn {
+            background: linear-gradient(135deg, #00ff99, #00c853);
+            color: #000;
+        }
+
+        .app-btnn {
+            background: rgba(0, 136, 204, 0.9);
+            color: #fff;
+        }
+
+        .btn:hover {
+            transform: scale(1.03);
+            opacity: 0.95;
+        }
+
+        .qr-title {
+            text-align: center;
+            font-size: 14px;
+            margin-top: 10px;
+            color: #ddd;
+        }
+
+        .qr-box {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 12px;
+            border-radius: 14px;
+            width: 200px;
+            margin: 15px auto 5px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .qr-box img {
+            width: 180px;
+            height: 180px;
+            display: block;
+            margin: auto;
+            border-radius: 8px;
+        }
+
+        .qr-download-btn {
+            width: 100%;
+            margin-top: 10px;
+            padding: 8px 0;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            background: linear-gradient(135deg, #181D31, #181D31);
+            color: #e24521;
+
+            transition: 0.3s ease;
+        }
+
+        .qr-download-btn:hover {
+            transform: scale(1.03);
+            opacity: 0.9;
+        }
+
+        .upi-box {
+            margin-top: 8px;
+            padding: 6px 8px;
+            background: #f2f2f2;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #000;
+        }
+
+        .copy-btn {
+            border: none;
+            background: #e24521;
+            /* background-color: black; */
+            color: #ddd;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .copy-btn:hover {
+            opacity: 0.85;
+            transform: scale(1.05);
+        }
+
+
+
+        .note {
+            font-size: 12px;
+            color: #ccc;
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 12px;
+            color: #bbb;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        /* ===== SIMPLE PRELOADER ===== */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .preloader-content {
+            text-align: center;
+        }
+
+        .preloader-logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            padding: 8px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(6px);
+            box-shadow: 0 0 30px rgba(0, 255, 153, 0.5);
+            animation: pulse 1.6s ease-in-out infinite;
+        }
+
+        .loading-text {
+            margin-top: 14px;
+            font-size: 14px;
+            letter-spacing: 1px;
+            color: #cfcfcf;
+        }
+
+        /* pulse animation */
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: scale(1.08);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+        }
+
+        /* hide animation */
+        .preloader-hide {
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.6s ease;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- SIMPLE PRELOADER -->
+    <div id="preloader">
+        <div class="preloader-content">
+            <img src="https://usafiesta.com/wp-content/uploads/2025/12/logo.png" class="preloader-logo">
+            <div class="loading-text">Loading…</div>
+        </div>
+    </div>
+
+
+    <div class="container">
+        <div class="app-card">
+
+            <img src="https://usafiesta.com/wp-content/uploads/2025/12/logo.png" class="app-logo" />
+
+            <div class="app-title">Zerodha 9.0</div>
+
+
+            <ul class="usecase-list">
+                <li>Creators ke liye professional trading content</li>
+                <li>Daily real profit ke bina bhi videos possible</li>
+                <li>Audience trust aur engagement increase</li>
+                <li>YouTube channel growth fast hota hai</li>
+            </ul>
+
+            <div class="trust-badges">
+                <span>✔ One-Time</span>
+                <span>✔ No Monthly</span>
+                <span>✔ Instant Access</span>
+            </div>
+
+            <div class="price">
+                ₹2999 – One Time Payment <br />
+                <small>(Lifetime Access)</small>
+            </div>
+
+            <a href="tg://resolve?domain=TheAkshat&text=I%20Want%20To%20Buy%20Your%20App%2c%20Please%20Guide%20Me."
+                class="btn pay-btn">
+                Pay ₹2999 Now
+            </a>
+
+            <div class="qr-title">OR Scan & Pay</div>
+
+          
+            <div class="qr-box">
+                <img id="qrImage" src="https://usafiesta.com/wp-content/uploads/2025/12/20251225_094150.png"
+                    alt="Scan to Pay QR">
+
+                <button class="qr-download-btn" onclick="downloadQR()">
+                    ⬇ Download QR
+                </button>
+                <span style="color: black; background-color: transparent;display: flex;justify-content: center;font-weight: bolder;">Or</span>
+                <span style="color: black; background-color: transparent;display: flex;justify-content: center;">Take Screenshot</span>
+                
+                <!-- 🔥 UPI ID COPY SECTION -->
+                <div class="upi-box">
+                    <span id="upiId">UPI ID: kumaramit8668@okicici</span>
+                    <button class="copy-btn" onclick="copyUPI()">Copy</button>
+                </div>
+            </div>
+
+
+            <a href="tg://resolve?domain=TheAkshat&text=I%20Want%20To%20Buy%20Your%20App%2c%20Please%20Guide%20Me."
+                class="btn app-btnn">
+                Contact on Telegram
+            </a>
+
+            <div class="note">
+                Payment ke baad Transaction ID Telegram par bheje
+            </div>
+
+            <div class="footer">
+                <p><strong>Disclaimer:</strong> This is a digital product. Once payment is done,
+                    <strong>no refund</strong> will be provided.
+                </p>
+                <p>This app is not affiliated with Zerodha or Kite.</p>
+            </div>
+
+        </div>
+    </div>
+    <script>
+        function downloadQR() {
+            const qrImg = document.getElementById("qrImage");
+            const link = document.createElement("a");
+
+            link.href = qrImg.src;
+            link.download = "payment-qr.png";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+
+
+    <script>
+        window.addEventListener("load", () => {
+            setTimeout(() => {
+                const preloader = document.getElementById("preloader");
+                preloader.classList.add("preloader-hide");
+
+                // 👇 preloader hide hone ke baad scroll animation
+                setTimeout(() => {
+                    smoothScrollDemo();
+                }, 400);
+
+            }, 700); // preloader visible time
+        });
+
+        function smoothScrollDemo() {
+            const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+
+            // Scroll to bottom
+            window.scrollTo({
+                top: scrollHeight,
+                behavior: "smooth"
+            });
+
+            // Scroll back to top
+            setTimeout(() => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+            }, 900); // bottom reach hone ka wait
+        }
+    </script>
+
+    <script>
+        function copyUPI() {
+            const upiText = "kumaramit8668@okicici";
+            navigator.clipboard.writeText(upiText).then(() => {
+                alert("UPI ID copied successfully ✅");
+            });
+        }
+    </script>
+    
+
+
+</body>
+
+</html>
